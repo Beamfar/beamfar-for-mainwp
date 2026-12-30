@@ -1,0 +1,89 @@
+/**
+ * Beamfar for MainWP: the few rules its page and its column need besides MainWP's own.
+ *
+ * Colours, buttons, tables and messages are MainWP's, so the page follows its light and its dark look. Nothing here sets a colour.
+ *
+ * @package Beamfar_For_MainWP
+ * @license GPL-2.0-or-later
+ */
+
+/* The column in MainWP's table of sites. MainWP lays this table out before its cells arrive and never breaks the lines of an added column:
+   a long state would push MainWP's own columns out of sight. So the heading keeps the room, and a long state takes a second line. On a
+   phone MainWP opens the column under its row, with a name before it: there the state follows the name and needs no rule. */
+th.manage-beamfar-column {
+	min-width: 14.5em;
+}
+
+td > .beamfar-mainwp-state {
+	display: inline-block;
+	width: 12em;
+	white-space: normal;
+}
+
+td > .beamfar-mainwp-state > * {
+	display: flex;
+	align-items: baseline;
+}
+
+td > .beamfar-mainwp-state i.icon {
+	flex: none;
+}
+
+/* The page. */
+.beamfar-mainwp p {
+	max-width: 80ch;
+}
+
+.beamfar-mainwp > * + h3.ui.header {
+	margin-top: 2.5em;
+}
+
+.beamfar-mainwp form {
+	margin: 1em 0;
+}
+
+.beamfar-mainwp-key .field {
+	max-width: 32em;
+}
+
+/* Long names and causes stay inside their cell. */
+.beamfar-mainwp td {
+	overflow-wrap: anywhere;
+}
+
+/* MainWP gives the heads of every table more room than the cells of a compact one: here they stand over their cells again. */
+.beamfar-mainwp .beamfar-mainwp-sites.ui.table th {
+	padding-left: 0.7em !important;
+}
+
+/* The whole name is the target of its tick. */
+.beamfar-mainwp-sites label {
+	display: block;
+	cursor: pointer;
+}
+
+#beamfar-mainwp-count {
+	margin-left: 1em;
+}
+
+@media (max-width: 767px) {
+	/* MainWP stacks the cells of the open incidents here. Their heads share one line above them. */
+	.beamfar-mainwp .beamfar-mainwp-incidents.ui.ui.table > thead > tr > th {
+		display: inline-block !important;
+	}
+
+	/* A finger needs more room than a pointer. */
+	.beamfar-mainwp-sites label {
+		padding: 0.6em 0;
+	}
+
+	.beamfar-mainwp-sites input[type="checkbox"] {
+		width: 24px;
+		height: 24px;
+	}
+
+	#beamfar-mainwp-count {
+		display: block;
+		margin: 0.75em 0 0;
+	}
+}
